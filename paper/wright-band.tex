@@ -1,0 +1,460 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\code}[1]{\texttt{#1}}
+
+\title[Global attractivity at sharp stability thresholds]{Global attractivity at sharp stability thresholds for a band of delayed feedbacks: discrete population models with long delay, Wright-type equations and the food-limited equation}
+\author{Anonymous}
+\date{23 December 2026 {\small\(\cdot\) doi:\,\href{https://doi.org/10.5281/zenodo.25554609}{10.5281/zenodo.25554609} \(\cdot\) version 0.1.0-candidate}}
+
+\begin{document}
+
+\begin{abstract}
+For the delayed feedback laws $Y_{n+1}-Y_n=-\alpha f(Y_{n-d})$ and $y'(t)=-\kappa f(y(t-1))$, with $A(d)=2\sin(\pi/(4d+2))$, we prove global attractivity throughout $0<\alpha\le A(d)$, $d\ge23$, and $0<\kappa\le\pi/2$, for every feedback in an explicit band. This gives global asymptotic stability wherever the equilibrium is locally asymptotically stable; at the continuous endpoint $\kappa=\pi/2$, the conclusion asserted here is attractivity. The band is defined by a certified enclosure of the cubic remainder of $f$ on a fixed interval and by domination by one fixed comparison feedback. It contains the one-parameter family $f_c$, $-0.3\le c\le0.15$, that arises from logarithmic coordinates of classical population models; $f_0(y)=e^y-1$ is Wright's nonlinearity. Consequences are: for the delayed Hassell, Maynard Smith--Slatkin and Bellows maps with $d\ge23$, local and global stability coincide whenever $b\gamma\ge13A(d)/3$ (in particular for all exponents at least one); for the Wright-type equation $x'(t)=g(x(t-1))$ with $g(x)=\kappa f_c(-x)$, $-0.3\le c<0$, global attractivity holds on the whole range $-g'(0)\le\pi/2$ of the generalised Wright conjecture, which includes the range $37/24<-g'(0)\le\pi/2$ not covered by Theorem~1.4 or the $g''(0)=0$ corollary of Díaz--Hasík--Kopfová--Trofimchuk; for the food-limited equation $x'(t)=-\alpha(1+x(t))x(t-r)/(1+c\alpha(1+x(t-r)))$ with $0\le c\alpha\le0.1$, global attractivity holds if and only if $\alpha r\le(\pi/2)(1+c\alpha)$, improving the cited $3/2$ and $37/24$ sufficient criteria to the linear-instability boundary in that parameter range. At $c=0$ the continuous theorem gives an independent proof of the global attractivity part of Wright's conjecture. The proofs extend the uniform large-delay argument of an earlier paper on the Levin--May conjecture (an integral quadratic constraint combined with a pointwise polynomial certificate) to a band of feedbacks, and pass to continuous time at the end $\theta=0$ of that argument. They are computer-assisted, with interval arithmetic; all verifiers, data and negative controls are supplied.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{Two conjectures and an equation}
+The delayed difference equation
+\begin{equation}\label{eq:disc}
+ Y_{n+1}-Y_n=-\alpha f(Y_{n-d}),\qquad \alpha>0,\ d\ge1,
+\end{equation}
+with an increasing feedback $f$ satisfying $f(0)=0$, $f'(0)=1$, is the logarithmic form of many discrete population models $x_{n+1}=x_nF(x_{n-d})$. Its linearisation is locally asymptotically stable exactly for $0<\alpha\le A(d)=2\sin(\pi/(4d+2))$. Liz, Tkachenko and Trofimchuk~\cite[Conjecture~4.8]{LTT06} conjectured that for such models with $\ln F(e^x)$ of negative Schwarzian derivative local asymptotic stability of the positive equilibrium implies its global stability. The delayed Ricker, logistic and Pielou equations were settled for every delay in~\cite{LMpaper}.
+
+In continuous time the corresponding equation is
+\begin{equation}\label{eq:cont}
+ y'(t)=-\kappa f(y(t-1)),\qquad \kappa>0,
+\end{equation}
+whose zero solution is locally asymptotically stable exactly for $\kappa<\pi/2$. With $f=f_0$, $f_0(y)=e^y-1$, and $x=e^y-1$, equation~\eqref{eq:cont} is Wright's equation $x'(t)=-\kappa x(t-1)(1+x(t))$. Wright~\cite{Wright55} proved global attraction for $\kappa\le3/2$ and conjectured it for $\kappa<\pi/2$; the conjecture was proved by van den Berg and Jaquette~\cite{vdBJ18}, completing work of Bánhelyi, Csendes, Krisztin and Neumaier~\cite{BCKN14}. Liz, Pinto, Robledo, Trofimchuk and Tkachenko~\cite[Conjecture~1.2]{LPRTT03} proposed the generalisation to Wright-type equations $x'(t)=g(x(t-1))$ with decreasing feedback of negative Schwarzian derivative: under the hypotheses (H) of~\cite{DHKT26} (negative feedback, at most one critical point and a lower bound, negative Schwarzian), the zero solution should be a global attractor whenever $-g'(0)<\pi/2$. Díaz, Hasík, Kopfová and Trofimchuk~\cite{DHKT26} restate it as their Conjecture~1 with the endpoint $-g'(0)=\pi/2$ included, prove it for decreasing $g$ with $-g'(0)\le37/24$ \cite[Theorem~1.4]{DHKT26}, and note that it holds for decreasing $g$ with $g''(0)=0$ \cite[Corollary~1.7]{DHKT26}. The conjecture is listed as open in the AIM problem list~\cite{AIM322}.
+
+A motivating example in~\cite{DHKT26,LPRTT03} is the food-limited (Michaelis--Menten) equation
+\begin{equation}\label{eq:food}
+ x'(t)=-\alpha(1+x(t))\frac{x(t-r)}{1+c\alpha(1+x(t-r))},\qquad x>-1,\ c\ge0,\ \alpha,r>0,
+\end{equation}
+of Gopalsamy, Kulenović and Ladas~\cite{GKL88}, for which global stability is known under $\alpha r\le\frac32(1+c\alpha)$ \cite{LPRTT03} and, through the class (H), under the $37/24$ criterion of~\cite{DHKT26}; the zero solution is unstable for $\alpha r>\frac\pi2(1+c\alpha)$.
+
+\subsection{Results}
+Let
+\begin{equation}\label{eq:fc}
+ f_c(y)=-\frac1c\log\Bigl(1-\frac{c}{1-c}\bigl(e^{(1-c)y}-1\bigr)\Bigr),\qquad f_0(y)=e^y-1,
+\end{equation}
+defined for $c<1/2$ on the set where the argument of the logarithm is positive: the whole line for $c\le0$ and $y<y_c=-\log(c)/(1-c)$ for $0<c<1/2$. One has $f_c(0)=0$, $f_c'(0)=f_c''(0)=1$ and $f_c'''(0)=1+c$. The feedback class $\cB$ of Definition~\ref{def:band} consists of continuous feedbacks whose cubic remainder $k(y)=(f(y)-y-y^2/2)/y^3$ lies, on the box $[-0.872,0.553]$, in six certified slanted bands, and which are dominated in magnitude by $F=f_{0.15}$. It contains every $f_c$ with $-0.3\le c\le0.15$ (Lemma~\ref{lem:fc}).
+
+\begin{theorem}[Discrete band]\label{thm:disc}
+Let $d\ge23$ and $f\in\cB_{\rm d}$ (Definition~\ref{def:band}). The zero solution of~\eqref{eq:disc} is globally asymptotically stable if and only if $0<\alpha\le A(d)$; for $f$ defined only on $(-\infty,y_f)$ this refers to solutions that remain in the domain. For $0<\alpha\le0.95A(d)$ every solution converges to zero for every $f$ dominated by $F$ in the sense of Definition~\ref{def:band}(iii), without the band condition. In particular this holds for $f=f_c$, $-0.3\le c\le0.15$.
+\end{theorem}
+
+\begin{corollary}[Hassell, Maynard Smith--Slatkin and Bellows maps]\label{cor:bellows}
+Let $d\ge23$, $\beta>1$, $b,\gamma>0$, and consider $x_{n+1}=\beta x_n/(1+x_{n-d}^{\gamma})^b$ for positive solutions; $\gamma=1$ is the delayed Hassell model and $b=1$ the delayed Maynard Smith--Slatkin model. Put $\alpha=b\gamma x_*^\gamma/(1+x_*^\gamma)$ at the positive equilibrium $x_*$. If $b\gamma\ge13A(d)/3$, the equilibrium is globally asymptotically stable if and only if it is locally asymptotically stable, if and only if $\alpha\le A(d)$. If $b\gamma<13A(d)/3$ it is globally asymptotically stable for $\alpha\le\max(0.95A(d),3b\gamma/13)$. Since $13A(23)/3=0.28960\ldots$ and $A$ decreases, the first case contains every $b\gamma\ge0.2896$, in particular all exponents at least one.
+\end{corollary}
+
+\begin{theorem}[Continuous band]\label{thm:cont}
+Let $f\in\cB_{\rm c}$ (Definition~\ref{def:band}) and $0<\kappa\le\pi/2$. Every solution of~\eqref{eq:cont} with continuous initial history on $[-1,0]$ tends to zero (for $f$ defined only on $(-\infty,y_f)$, every solution that remains in the domain). For $0<\kappa<\pi/2$ the zero solution is globally asymptotically stable. In particular this holds for $f=f_c$, $-0.3\le c\le0.15$.
+\end{theorem}
+
+\begin{corollary}[Generalised Wright conjecture for a family]\label{cor:dhkt}
+Let $-0.3\le c<0$ and $0<\kappa\le\pi/2$. The function $g(x)=\kappa f_c(-x)$ satisfies the hypotheses (H) of~\cite{DHKT26}, is decreasing, has $g''(0)=\kappa\ne0$, and the zero solution of $x'(t)=g(x(t-1))$ is a global attractor. Thus Conjecture~1 of~\cite{DHKT26}, and Conjecture~1.2 of~\cite{LPRTT03} (stated there with strict inequality $-g'(0)<\pi/2$), hold for these $g$, including the range $37/24<-g'(0)\le\pi/2$ outside~\cite[Theorem~1.4 and Corollary~1.7]{DHKT26}.
+\end{corollary}
+
+\begin{corollary}[Food-limited equation]\label{cor:food}
+Let $\alpha,r>0$, $c\ge0$ and $C=c\alpha\le0.1$. Every solution of~\eqref{eq:food} with continuous initial history and $x>-1$ tends to zero if and only if $\alpha r\le\frac\pi2(1+C)$; for $\alpha r<\frac\pi2(1+C)$ the zero solution is globally asymptotically stable, and for $\alpha r>\frac\pi2(1+C)$ it is unstable.
+\end{corollary}
+
+For $C=0$, Corollary~\ref{cor:food} is Wright's equation and is covered by~\cite{vdBJ18}; the cases $0<C\le0.1$ were not found in the bounded prior-art search described in Section~\ref{sec:assurance}. The same qualification applies to the instances of Corollaries~\ref{cor:bellows} and~\ref{cor:dhkt}: we describe them as cases not found in that search, not as a claim of priority.
+
+\begin{corollary}[Wright's equation]\label{cor:wright}
+For $0<\kappa\le\pi/2$ every solution of $x'(t)=-\kappa x(t-1)(1+x(t))$ with $x>-1$ tends to zero.
+\end{corollary}
+This is Theorem~\ref{thm:cont} with $f=f_0$. It is the global attractivity part of Wright's conjecture, known from~\cite{vdBJ18}. The proof here is independent of~\cite{BCKN14,vdBJ18}; it makes rigorous the observation of~\cite[Remark~8.1]{LMpaper} that the large-delay certificates of that paper contain the formal Wright limit $\theta=0$.
+
+\subsection{Method}
+The proof of Theorem~\ref{thm:disc} follows the uniform argument for $d\ge23$ of~\cite[Sections~4.3 and~6]{LMpaper}: confinement of limit sets by excursion areas; a rotating critical coordinate and a stable residual given by a causal convolution; a frequency-domain inequality (an integral quadratic constraint) for the residual and the quadratic products of the critical coordinate; and a pointwise polynomial inequality, verified by Gram and Bernstein certificates, whose angle parameter $\varrho=\theta^2$ ranges over an interval containing $0$. What changes is the feedback: instead of three explicit models with $-0.072<c<0.063$, the feedback is only known to lie in a band. The confinement uses the comparison feedback $F=f_{0.15}$, the box is larger, the cubic coefficient is a new variable confined to six slanted bands, and the supply matrices and Gram certificates are recomputed. Theorem~\ref{thm:cont} uses the end $\varrho=0$ of the same certificates. The continuous proof requires a continuous critical coordinate, a residual kernel with an $L^1$ bound (obtained from the uniform discrete bound by Fatou's lemma), a representation lemma on the entire line, and a whole-line exclusion argument.
+
+\subsection{Organisation}
+Section~\ref{sec:class} defines the band and checks membership. Section~\ref{sec:disc} proves Theorem~\ref{thm:disc} and Corollary~\ref{cor:bellows}. Section~\ref{sec:cont} proves Theorem~\ref{thm:cont}. Section~\ref{sec:apps} proves Corollaries~\ref{cor:dhkt}--\ref{cor:wright}. Section~\ref{sec:assurance} describes the verifiers, the negative controls, the review, the prior-art search and the limitations.
+
+\section{The band}\label{sec:class}
+
+\subsection{The family $f_c$}
+Expanding~\eqref{eq:fc} gives the differential identity~\cite[(2.3)]{LMpaper}
+\begin{equation}\label{eq:diffid}
+ f_c'=1+\frac{e^{cf_c}-1}{c}.
+\end{equation}
+Its right side increases with $c$ at a fixed value of $f_c$, by convexity of the exponential, so solutions through zero are ordered: if $c\le c'$ then $0<f_c\le f_{c'}$ on the positive axis and $f_{c'}\le f_c<0$ on the negative axis. In particular $|f_c|\le|F|$ with equal signs for $c\le0.15$, where $F=f_{0.15}$. Also $\inf F=F(-\infty)=\log(0.85)/0.15>-1.0834$, and $F$ is finite below $y_{0.15}=-\log(0.15)/0.85>2.23$. For $c<0$, $f_c$ is defined and increasing on $\R$, $f_c(-\infty)=\log(1-c)/c$ is finite, and its Schwarzian derivative $Sf=f'''/f'-\frac32(f''/f')^2$ satisfies the identity
+\begin{equation}\label{eq:schwarz}
+ Sf_c(y)=\frac{(c-1)^2e^{cy}\bigl(2ce^y-e^{cy}\bigr)}{2\bigl(ce^y-e^{cy}\bigr)^2}<0\qquad(c<0),
+\end{equation}
+negative because $2ce^y<0<e^{cy}$ and $ce^y-e^{cy}<0$. The identity is checked symbolically by \code{step1/corollary.py}.
+
+\subsection{The band class}
+The constants below are those of the data file \code{params.json}. Six $Y$-blocks $[a_g,a_{g+1}]$ with
+\[
+ (a_0,\dots,a_6)=(-0.872,-0.6345,-0.397,-0.1595,0.078,0.3155,0.553)
+\]
+carry slopes $s_g$ and band limits $j^-_g<j^+_g$:
+\begin{center}
+\begin{tabular}{ccccccc}
+\toprule
+$g$ & 1&2&3&4&5&6\\
+\midrule
+$s_g$ & $0.0160$ & $0.0075$ & $0.0030$ & $-0.0020$ & $-0.0090$ & $-0.0150$\\
+$j^-_g$ & $0.123$ & $0.117$ & $0.115$ & $0.114$ & $0.114$ & $0.116$\\
+$j^+_g$ & $0.169$ & $0.174$ & $0.184$ & $0.200$ & $0.221$ & $0.249$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{definition}\label{def:band}
+Let $F=f_{0.15}$. A function $f$ belongs to $\cB_{\rm d}$ if
+\begin{enumerate}[label=(\roman*)]
+\item $f$ is continuous on an interval $(-\infty,y_f)$ with $y_f>1.739$, $f(0)=0$, and $f$ is four times continuously differentiable near $0$ with $f'(0)=f''(0)=1$;
+\item on the box $\cB_Y=[-0.872,0.553]$ one has $f(y)=y+y^2/2+k(y)y^3$ with $j^-_g<k(y)-s_gy<j^+_g$ whenever $y\in[a_{g-1},a_g]$, and $D(y)=y-(1-\delta)f(y)\in(-0.334,0.002)$ for all $\delta\in[0,0.05]$;
+\item $0<f(y)/F(y)\le1$ for all $y\ne0$ with $y\le1.739$.
+\end{enumerate}
+It belongs to $\cB_{\rm c}$ if it satisfies (ii), if (i) holds with $1.739$ replaced by $1.71$ and the smoothness at zero weakened to differentiability with $f'(0)=1$, and if (iii) holds for $y\le1.71$.
+\end{definition}
+
+The value $f'''(0)=6k(0)$ is constrained by the fourth block: $6k(0)-1\in(-0.316,0.2)$.
+
+\emph{Normalisation.} If a feedback $h$ has $a=h'(0)>0$ and $b=h''(0)\ne0$, absorb $a$ into $\alpha$ or $\kappa$ and then set $w=(b/a)y$; the normalised feedback has first and second derivatives one at zero. This normalisation does not by itself establish the transformed band and domination hypotheses, which must be checked for each feedback.
+
+\begin{lemma}\label{lem:fc}
+For $-0.3\le c\le0.15$, $f_c\in\cB_{\rm d}\cap\cB_{\rm c}$.
+\end{lemma}
+\begin{proof}
+(i) and (iii) follow from the ordering above and $y_{0.15}>1.739$. For (ii), the ordering shows that $k$ and $D$ are monotone in $c$ at fixed $y$: for $y>0$, $f_c(y)$ increases with $c$ and $y^3>0$; for $y<0$, $f_c(y)$ decreases with $c$ and $y^3<0$; so $k_c(y)$ increases with $c$, and $D$ decreases with $c$ for $y>0$ and increases for $y<0$. It therefore suffices to check (ii) at $c=-0.3$ and $c=0.15$. The verifier \code{bounds.py} does so on $28{,}504$ cells of width $10^{-4}$ covering the box at both endpoints, using for $|y|\le0.02$ the Taylor form $k=(1+c)/6+y f^{(4)}(\xi)/24$ with $f^{(4)}=c^2Ep^3+4cE^2p^2+E^3p$, $E=e^{cf}$, $p=f'$, evaluated on the ball $\xi\in[0,y]$, and elsewhere the midpoint value of the numerator plus a mean-value enclosure.
+\end{proof}
+
+\section{The discrete band}\label{sec:disc}
+
+Throughout this section $d\ge23$, $f\in\cB_{\rm d}$, and $\theta=\pi/(2d+1)$, $s=\theta/2$, $\lambda=e^{i\theta}$.
+
+\subsection{Limit sets}
+\begin{lemma}\label{lem:omega}
+Let $Y$ solve~\eqref{eq:disc} for $n\ge0$ in the domain of $f$, with $0<\alpha\le A(d)$. If $Y$ is eventually of one sign it converges to zero. Otherwise, eventually $Y_n\le(d+1)A(d)\,|F(-\infty)|\le1.7382$; the forward tail has compact closure in the domain; the set $\Omega$ of limits of the state histories $X_n=(Y_{n-d},\dots,Y_n)$ is compact, invariant ($\Phi(\Omega)=\Omega$ for the state map $\Phi$), consists of points on complete orbits in $\Omega$, and if $\Omega\ne\{0\}$ the extrema $m=\min$, $M=\max$ of the coordinates over $\Omega$ satisfy $m<0<M$.
+\end{lemma}
+\begin{proof}
+A sequence of one sign is eventually monotone, and its limit $L$ satisfies $f(L)=0$, so $L=0$ by (iii). Otherwise consider a positive run that starts late. During its first $d+1$ steps the increments are $-\alpha f(Y_{n-d})\le\alpha|F(-\infty)|$, since $f\ge F>F(-\infty)$ on the negative axis by (iii); afterwards the delayed values are positive and the run decreases. Hence the run stays below $(d+1)\alpha|F(-\infty)|$, and $(d+1)A(d)\le24\pi/47$ for $d\ge23$, since $\sin x\le x$ and $(d+1)/(2d+1)\le24/47$. With $|F(-\infty)|=-\log(0.85)/0.15<1.0834$ this gives $1.738105\ldots<1.739$ (checked in ball arithmetic by \code{classchecks.py}). On $[0,1.739]$ the continuous function $f$ is bounded, so each negative run that starts late falls by at most $(d+1)\alpha\max_{[0,1.739]}f$. Thus the tail lies in a compact subset of the domain; by continuity of $\Phi$, $\Omega$ is compact and $\Phi(\Omega)=\Omega$, and extracting convergent subsequences of predecessors gives complete orbits in $\Omega$. A bounded complete orbit of one sign is monotone in both time directions, and both limits are zeros of $f$; so it is zero, and a nonzero $\Omega$ has points of both signs.
+\end{proof}
+
+Consequently, attraction of every solution is equivalent to $\Omega=\{0\}$, and it suffices to exclude nonzero complete orbits with values in $[m,M]$. Continuity of $f$ on the whole relevant range is used here; the band condition (ii) is used only on the box.
+
+\subsection{Linear analysis and the endpoint}\label{sec:endpoint}
+For $0<\alpha<A$ the roots of $z^d(z-1)+\alpha$ lie in the open unit disk, at $\alpha=A$ the only unimodular roots are the simple pair $\lambda,\bar\lambda$, and crossings are outward~\cite[Proposition~3.1]{LMpaper}. Hence the zero solution is exponentially stable for $\alpha<A$ and unstable for $\alpha>A$. At $\alpha=A$ the argument of~\cite[Proposition~3.3]{LMpaper} gives Lyapunov (indeed local asymptotic) stability provided the relative cubic coefficient of the reduced map has negative real part. For a feedback with $f'(0)=f''(0)=1$ and $f'''(0)=1+c_{\rm eff}$ the computation of~\cite[Section~3.2]{LMpaper} in rescaled coordinates gives
+\[
+ \gamma=\beta_0\Bigl(\frac{1-c_{\rm eff}}2-h_{20}\Bigr),\qquad
+ h_{20}=-\frac1{2(1-2i\cos s)},\qquad
+ \beta_0=\frac1{-(d+\frac12)+\frac i2\cot s}.
+\]
+\begin{lemma}\label{lem:cubic}
+For every $d\ge1$ and every $c_{\rm eff}<1-1/\pi$ one has $\Re\gamma<0$. In particular this holds for every $f\in\cB_{\rm d}$, since $c_{\rm eff}=6k(0)-1<0.2$.
+\end{lemma}
+\begin{proof}
+Write $w=(1-c_{\rm eff})/2-h_{20}$ and $\beta_0=\bar q/|q|^2$ with $q=-(d+\frac12)+\frac i2\cot s$. Then $|q|^2\Re\gamma=-(d+\frac12)\Re w+\frac12\cot s\,\Im w$. Here $-h_{20}=(1+2i\cos s)/(2(1+4\cos^2s))$, so $\Re w>(1-c_{\rm eff})/2$ and $0<\Im w=\cos s/(1+4\cos^2s)\le\frac14$. Since $\cot s<1/s=2(2d+1)/\pi$, one has $\frac12\cot s\,\Im w<(2d+1)/(4\pi)=(d+\frac12)/(2\pi)$. Hence
+\[
+ |q|^2\Re\gamma<\bigl(d+\tfrac12\bigr)\Bigl(\frac1{2\pi}-\frac{1-c_{\rm eff}}2\Bigr)<0\qquad\text{for }c_{\rm eff}<1-\frac1\pi .
+\]
+For $f\in\cB_{\rm d}$, $c_{\rm eff}<0.2<1-1/\pi$.
+\end{proof}
+The verifier \code{classchecks.py} checks the inequality $1/(2\pi)<(1-c_{\rm eff})/2$ at the band end $c_{\rm eff}=0.2$ in ball arithmetic (this is the form used above, with $\frac12\cot s\,\Im w<\frac14\cdot\frac{2d+1}{\pi}$), evaluates $\Re\gamma<0$ directly at both band ends for $23\le d\le3000$ as a control, and rejects the deliberately false value $c_{\rm eff}=0.69$.
+
+\subsection{Confinement}\label{sec:box}
+The crossing inequality of~\cite[Section~4.1]{LMpaper} uses only the sign structure, the increment bound and a normalised response $g$. With the comparison feedback $F=f_{0.15}$ in place of $f_{0.07}$ the argument of~\cite[Section~4.3]{LMpaper} applies verbatim: set $p=-F(m)$, $q=F(M)$, use $g(u)=-F(-pu)/p$ above and $g(u)=F(qu)/q$ below, capped at one, and the strength bound $\bar\alpha=0.95A$ for $\alpha\le0.95A$ and $\bar\alpha=A$ otherwise, so that $d\bar\alpha>T=1.45$ and $(d+\frac12)\bar\alpha+\bar\alpha^2/2<C_0$ with $C_0=1.495$ or $1.5731$. By~\eqref{eq:diffid}, up to the cap $g'\le1-P_0g$ above and $g'\le1+Qg$ below, with $P_0=p(1-0.075p)$ and $Q=q(1+\kappa_*0.15q)$, where $e^x\le1+x+\kappa_*x^2$ on $[0,0.15\cdot1.6]$ defines $\kappa_*$ and $q<1.6$ is part of the test. The trapezoid cost is below $\bar\alpha^2/2$ because $e^{0.067Q}/8+Q/8<1/2$ for $Q$ at $q=1.6$. Domination (iii) holds on the whole range of $\Omega$ by Lemma~\ref{lem:omega}.
+
+\begin{proposition}\label{prop:box}
+For $\alpha\le0.95A$ every solution converges to zero. For $0.95A<\alpha\le A$, every complete orbit in $\Omega$ satisfies $-0.872\le Y_n\le0.553$, and with $\delta=1-\alpha/A\in[0,0.05]$ the feedback on these orbits satisfies (ii).
+\end{proposition}
+\begin{proof}
+The cell test of~\cite[Section~4.3]{LMpaper} with the constants above, run by \code{bounds.py} on cells of width $10^{-4}$ in $p$, excludes every cell for $\bar\alpha=0.95A$ and leaves $5{,}888$ cells for $\bar\alpha=A$, each satisfying $uL(u)<0.872$ and $uH<0.553$; these bound $-m$ and $M$. Since only (iii) enters, the first statement holds for every dominated $f$.
+\end{proof}
+
+\subsection{Coordinates, residual and the frequency inequality}
+On a complete orbit in the box use the critical coordinate $Z=4\ell X/(1+\lambda)$, the midpoint and difference quotients $x+iv=(Z+Z')/2$ and $f_1+if_2=(Z'-Z)/(2t)=i(x+iv)+B_*D$ with $t=\tan s$ and $B_*=2/(-\frac\pi2\sinc\theta+i\cos^2s)$, and the residual $r=y-x$ where $y=X_0$ and $D=D(y)$, exactly as in~\cite[Section~6.1]{LMpaper}. The residual is the causal convolution of $D$ with the kernel whose transfer function is~\cite[(6.2)]{LMpaper}; its coefficients have absolute sum at most $1.05$ and sum $H(1)=1+\Im B_*\in(0.41,0.425)$, uniformly in $d\ge23$ \cite[Proposition~6.1]{LMpaper}.
+
+\begin{proposition}\label{prop:four}
+On every complete orbit in the box, $v^2\le1.23$ and $r^2+0.139r-0.0271\le0$.
+\end{proposition}
+\begin{proof}
+The bound on $v$ is the computation of~\cite[Proposition~6.1]{LMpaper} with the new box and $D$ range; \code{bounds.py} gives $v^2<1.2263$. Writing $D=-0.166+e$ with $|e|\le0.168$, the kernel gives $-0.166\cdot0.425-0.168\cdot1.05\le r\le-0.166\cdot0.41+0.168\cdot1.05$, that is $r\in[-0.24695,0.10834]$, where the convex polynomial $r^2+0.139r-0.0271$ is negative at both ends.
+\end{proof}
+
+With $W$, $Q$, $M_2$ and $\xi=(r,D,W^T,(Q-M_2W)^T)^T\in\R^8$ as in~\cite[Section~6.2]{LMpaper}, let $S$ ($8\times8$) and $U$ ($2\times2$) be the symmetric parts of the matrices in \code{supply.json} (recomputed for the band; they differ from those of~\cite{LMpaper}).
+
+\begin{proposition}\label{prop:iqc}
+For square-summable real inputs $D$ and $\mathbf m(Z)$, with $r$ given by the stable convolution, $\sum_nS[\xi_n]\le0$. Moreover the Hermitian matrix $-\mathsf C^*S\mathsf C$ of~\cite[Proposition~6.2]{LMpaper} is positive definite for all frequencies and all $s\in[0,\pi/94]$, including $s=0$.
+\end{proposition}
+\begin{proof}
+The verifier \code{frequency.py} (unchanged from~\cite{LMpaper}) proves positivity on $5{,}107{,}190$ rectangles in $(s,u)$, including the removable singularity at $u=1$ and the tail $u\ge40$, by interval Cholesky pivots. Parseval's identity gives the sum inequality.
+\end{proof}
+
+\subsection{The pointwise inequality}
+Use the potential $V(Z)=|Z|^2+\delta U[Z]+(1-\delta)P_3(Z)$ with the cubic form $P_3$ of~\cite[Section~6.3]{LMpaper}. Freezing $Y=y$ as an auxiliary parameter and writing $k=j+s_gY$ on block $g$, the difference quotient $(V(Z)-V(Z'))/(2t)$ equals the polynomial~\cite[(6.6)]{LMpaper}, with $g=-(1-\delta)(\frac12+kY)$ and $D=\delta y+gy^2$.
+
+\begin{proposition}\label{prop:pointwise}
+Under the box, (ii) and Proposition~\ref{prop:four}, there is $\epsilon>0$, independent of $d\ge23$ and $\delta\in[0,0.05]$, such that
+\begin{equation}\label{eq:six}
+ \frac{V(Z)-V(Z')}{2t}+S[\xi]\ge\epsilon\bigl(r^2+y^4+v^4+\delta(y^2+v^2)\bigr).
+\end{equation}
+The same holds for $\varrho=\theta^2=0$, where the left side becomes $-\frac{d}{d\tau}V(Z)+S[\xi]$ for the continuous coordinate of Section~\ref{sec:cont}.
+\end{proposition}
+\begin{proof}
+For each block the left side of~\eqref{eq:six}, after adding nonnegative multiples of $r^2(r^2+0.139r-0.0271)$ and $r^2(v^2-1.23)$ and identity multipliers that vanish at $Y=y$, is represented on the vector of linear and quadratic monomials in $y,v,r$ with coefficients polynomial in $(\varrho,\delta,Y,j)$, interpolated in $\varrho\in[0,0.0045]$ at nine nodes, and expanded in tensor Bernstein form of degrees $(8,4,12,4)$ on $[0,0.0045]\times[0,0.05]\times[a_{g-1},a_g]\times[j^-_g,j^+_g]$, exactly as in~\cite[Proposition~6.3]{LMpaper}. The verifier \code{state.py} enforces the polynomial identity exactly by residual distribution and proves positive definiteness by interval pivots at all $6\cdot9\cdot5\cdot13\cdot5=17{,}550$ Bernstein vertices, including the error allowance below; positivity at the vertices, partition of unity and compactness give $\epsilon$. Since $\varrho=0$ is a Bernstein end, the vertex bound applies there too. At $t=0$ one has $Z=Z'=X_c$ and the difference quotient becomes the derivative of $V$ along $\dot Z=F_0+(b_1,b_2)^TD=iZ+B_*D$; the identity at $t=0$ is $-\nabla V\cdot\dot Z$ with $W=\mathbf m(Z)$ and $Q=\frac{d}{d\tau}\mathbf m(Z)$, which we checked by direct expansion.
+
+\emph{Interpolation error.} Every coefficient is an even analytic function of $\theta$, hence analytic in $\varrho$. The verifier \code{interp.py} evaluates all coefficients in ball arithmetic on the circle $|\varrho|=1/4$ (parametrised through $\theta$ on $64$ arcs), for complex $\delta$ with $|\Re\delta|,|\Im\delta|\le0.1$, $Y$ in each block and $j$ in each band, with complex $B_\pm$, and obtains the bound $M_c\le4.224$. The contour formula then bounds the error of the nine-node interpolant on $[0,0.0045]$ by $M_cR\varrho_{\max}^9/(R-\varrho_{\max})^{10}<1.005\times10^{-15}$, far below the allowance $10^{-6}$ used by \code{state.py}. For the nine coefficients that vanish identically at $\delta=0$ the maximum principle on $|\delta|=0.1$ gives the same bound after division by $\delta/0.05$. A positive control checks that the complex code agrees with \code{state.py} at real nodes to $10^{-30}$; a negative control (bound multiplied by $10^{10}$) is rejected. This replaces the hand estimate $10^6$ of~\cite[Section~6.3]{LMpaper} by a verified bound.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:disc}}
+Exponential stability for $\alpha<A$, instability for $\alpha>A$ and Lyapunov stability at $\alpha=A$ follow from Section~\ref{sec:endpoint} and Lemma~\ref{lem:cubic}. For attraction, Lemma~\ref{lem:omega} reduces to $\Omega=\{0\}$. For $\alpha\le0.95A$ this is Proposition~\ref{prop:box}. For $0.95A<\alpha\le A$, every complete orbit in $\Omega$ lies in the box, Proposition~\ref{prop:four} holds on it, and the truncation and summation argument of~\cite[Proposition~6.4]{LMpaper}, with Propositions~\ref{prop:iqc} and~\ref{prop:pointwise}, shows that it is zero. The argument there uses $|D|\le\delta|y|+Cy^2$, which holds here since $k$ is bounded on the box. \qed
+
+\subsection{Proof of Corollary~\ref{cor:bellows}}
+With $s=x_*^\gamma$, $u=\log(x/x_*)$, $\kappa=\gamma/(1+s)$ and $Y=\kappa u$, the equation becomes
+\[
+ Y_{n+1}-Y_n=-\kappa b\log\frac{1+se^{\gamma u_{n-d}}}{1+s}=-\alpha f_c(Y_{n-d}),\qquad \alpha=\frac{b\gamma s}{1+s},\quad c=-s=-\frac{\alpha}{b\gamma-\alpha},
+\]
+an exact identity (checked symbolically by \code{step1/corollary.py}, also separately for the Hassell and Maynard Smith--Slatkin cases). Thus $-0.3\le c<0$ if and only if $\alpha\le3b\gamma/13$, and Theorem~\ref{thm:disc} applies whenever $\alpha\le\max(0.95A,3b\gamma/13)$. If $b\gamma\ge13A/3$ this covers $0<\alpha\le A$, and for $\alpha>A$ the equilibrium is unstable. \qed
+
+\begin{remark}[Other models]
+For the $\theta$-logistic map $x_{n+1}=ax_n(1-x_{n-d}^\gamma)$ with $s=x_*^\gamma=1-1/a$, $\kappa=\gamma/(1-s)$ and $Y=\kappa\log(x/x_*)$ one obtains~\eqref{eq:disc} with $f=f_c$, $\alpha=\gamma(a-1)$ and $c=s=\alpha/(\gamma+\alpha)$. Hence for $d\ge23$ and $\gamma\ge17A(d)/3$, among solutions that stay in $(0,1)$, the equilibrium is globally asymptotically stable if and only if $\alpha\le A(d)$. This model has $c>0$ and lies outside the negative-Schwarzian class of~\cite[Conjecture~4.8]{LTT06}.
+\end{remark}
+
+\section{The continuous band}\label{sec:cont}
+
+Throughout this section $f\in\cB_{\rm c}$, $K=\pi/2$, and $B_*=2/(-K+i)=-2i/(1+iK)$.
+
+\subsection{Limit sets and local stability}\label{sec:climit}
+\begin{lemma}\label{lem:comega}
+Let $y$ solve~\eqref{eq:cont} with $0<\kappa\le K$ on $[-1,\infty)$ in the domain of $f$. If $y$ is eventually of one sign it tends to zero. Otherwise $y(t)\le\kappa|F(-\infty)|\le1.7018$ for large $t$, $y$ is bounded with bounded derivative, and every limit point $\phi$ in $C([-1,0])$ of the histories $y_t=y(t+\cdot)$ is the history at time zero of a bounded entire solution $z$ whose histories all lie in the $\omega$-limit set. If some such $z$ is nonzero, it takes both signs.
+\end{lemma}
+\begin{proof}
+A solution of one sign on a half-line is monotone there; its limit $L$ satisfies $f(L)=0$, since otherwise $|y'|$ stays near $\kappa|f(L)|>0$; so $L=0$. Otherwise there are arbitrarily late zeros. After a zero $t_0$ at which a positive run begins, $y'(t)=-\kappa f(y(t-1))\le\kappa|F(-\infty)|$ while $y(t-1)<0$ and $y'<0$ once $t-1$ lies in the positive run; so the run stays below $\kappa|F(-\infty)|<1.0834K<1.7018$, where (iii) applies. Then $f$ is bounded on $[0,1.71]$ by continuity, which bounds the negative runs in the same way. Thus $y$ and $y'$ are bounded on $[1,\infty)$, and the histories are equicontinuous and bounded. Let $y_{t_n}\to\phi$ uniformly with $t_n\to\infty$. For each integer $N$, the functions $y(t_n+\cdot)$ on $[-N,N]$ are uniformly bounded and equi-Lipschitz; by the Arzelà--Ascoli theorem and a diagonal argument a subsequence converges uniformly on every compact interval to a continuous $z$ on $\R$ with $z_0=\phi$. Passing to the limit in $y(t_n+b)-y(t_n+a)=-\kappa\int_a^bf(y(t_n+\sigma-1))\,d\sigma$, using uniform continuity of $f$ on the compact range, shows that $z$ solves~\eqref{eq:cont} on $\R$; each $z_\tau$ is a limit of $y_{t_n+\tau}$ and so lies in the $\omega$-limit set. A bounded entire solution of one sign is monotone on $\R$, and its limits at $\pm\infty$ are zeros of $f$, so it is zero.
+\end{proof}
+
+Hence every solution tends to zero if no nonzero bounded entire solution exists whose values lie between $m=\inf z$ and $M=\sup z$, with $m<0<M$: indeed if $y$ does not tend to zero, some limit point is a nonzero history.
+
+\begin{lemma}\label{lem:linear}
+For $0<\kappa<K$ the zero solution of~\eqref{eq:cont} is exponentially stable.
+\end{lemma}
+\begin{proof}
+If $s=x+iy$ is a root of $s+\kappa e^{-s}$ with $x\ge0$, then $|s|=\kappa e^{-x}\le\kappa<\pi/2$, so $|y|<\pi/2$ and $\cos y>0$. Taking real parts in $s=-\kappa e^{-s}$ gives $x=-\kappa e^{-x}\cos y<0$, a contradiction. Thus every characteristic root lies in $\Re s<0$. Since the roots in $\Re s\ge-1$ form a finite set, some $\eta>0$ leaves no roots in $\Re s\ge-\eta$. Let $\rho_\kappa$ be the fundamental solution of $y'=-\kappa y(t-1)$; the contour argument of Lemma~\ref{lem:kernel}(a) below (with no roots on $\Re s\ge-\eta$) gives $|\rho_\kappa(t)|\le C_\kappa e^{-\eta t}$. By (i) and (ii), $|f(y)-y|\le C_1y^2$ for $|y|\le0.553$. The variation-of-constants formula gives, for a history $\phi$ of norm $\epsilon_0$,
+\[
+ |y(t)|\le C\epsilon_0e^{-\eta t}+\kappa C_\kappa C_1\int_0^te^{-\eta(t-\sigma)}y(\sigma-1)^2\,d\sigma ,
+\]
+and a continuation argument shows $|y(t)|\le2C\epsilon_0e^{-\eta t/2}$ for all $t$ when $\epsilon_0$ is small.
+\end{proof}
+
+\subsection{Confinement}\label{sec:cbox}
+Let $z$ be a nonzero bounded entire solution with $m=\inf z<0<M=\sup z$, and put $p=-F(m)$, $q=F(M)$.
+
+\begin{lemma}\label{lem:cexc}
+Let $\bar\kappa\ge\kappa$ with $\bar\kappa\ge T=1.45$, and $g(u)=\min(1,-F(-pu)/p)$. Then
+\[
+ \frac Mp\le\int_0^\kappa g\le\bar\kappa-\int_0^T(1-g).
+\]
+The lower excursion satisfies the same bound with $-m/q$ on the left and $g(u)=\min(1,F(qu)/q)$.
+\end{lemma}
+\begin{proof}
+Take $t_*$ with $z(t_*)$ close to $M$ and the last zero $t_0<t_*$ (it exists by the argument of Lemma~\ref{lem:comega}). Since $z'<0$ on $(t_0+1,t_*]$ whenever $z>0$ there, $z(t_*)\le\max_{[t_0,t_0+1]}z$. Going back from $t_0$, $z$ rises at rate at most $\kappa p$, so $z(t_0-\sigma)\ge-\kappa p\sigma$ while it is negative. For $0\le\sigma\le1$,
+\[
+ z(t_0+\sigma)=-\kappa\int_0^\sigma f(z(t_0+\varsigma-1))\,d\varsigma\le\kappa\int_0^1\min\bigl(p,-F(-\kappa p(1-\varsigma))\bigr)\,d\varsigma=p\int_0^\kappa g,
+\]
+by (iii) and monotonicity of $F$. Then $\int_0^\kappa g=\kappa-\int_0^\kappa(1-g)\le\bar\kappa-\int_0^T(1-g)$ if $\kappa\ge T$, and $\int_0^\kappa g\le\int_0^Tg=T-\int_0^T(1-g)\le\bar\kappa-\int_0^T(1-g)$ if $\kappa<T$, since $0\le g\le1$. The lower excursion is symmetric.
+\end{proof}
+
+Compared with the discrete case there is no trapezoid term and no crossing height. The verifier \code{continuous\_checks.py} runs the same cell test with $C_0=\bar\kappa$: for $\bar\kappa=0.95K$ no cell survives, and for $\bar\kappa=K$ all $5{,}810$ surviving cells satisfy $-0.872\le m$ and $M\le0.553$. Hence, by Lemma~\ref{lem:comega}, every solution tends to zero for $\kappa\le0.95K$, and for $0.95K<\kappa\le K$ it remains to exclude nonzero bounded entire solutions with values in the box.
+
+\subsection{Rescaling and the critical coordinate}
+Put $\tau=Kt$, $u(\tau)=z(\tau/K)$ and $\delta=1-\kappa/K\in[0,0.05]$. Then
+\[
+ u'(\tau)=-(1-\delta)f(u(\tau-K))=-y(\tau)+D(\tau),\qquad y(\tau)=u(\tau-K),\quad D(\tau)=D(y(\tau)).
+\]
+Define
+\[
+ Z(\tau)=B_*\Bigl(u(\tau)+i\int_{-K}^0e^{-ia}u(\tau+a)\,da\Bigr),\qquad x=\Re Z,\ v=\Im Z,\ r=y-x.
+\]
+Differentiating, and using $e^{iK}=i$, gives $Z'=iZ+B_*D$. On the critical modes, $u=e^{-i\tau}$ gives $Z=0$ and $u=e^{i\tau}$ gives $Z=-2ie^{i\tau}$; for $u=\cos\tau$ one has $\Re Z=u(\tau-K)$. The residual $r$ is therefore the part of the delayed signal not carried by the critical coordinate.
+
+Let $\rho$ be the fundamental solution: $\rho=0$ on $(-\infty,0)$, $\rho(0)=1$, $\rho'(t)=-\rho(t-K)$ for $t>0$, so that $\rho(t)=\sum_{0\le nK\le t}(-1)^n(t-nK)^n/n!$. Define the causal kernel
+\[
+ k(\tau)=\rho(\tau-K)-\Re(B_*e^{i\tau})\quad(\tau\ge0),\qquad k=0\quad(\tau<0).
+\]
+
+\begin{lemma}[Kernel]\label{lem:kernel}
+Let $h(s)=s+e^{-Ks}$. The only roots of $h$ with $\Re s\ge0$ are $\pm i$, both simple. Moreover:
+\begin{enumerate}[label=(\alph*)]
+\item there are $C,\eta>0$ with $|k(\tau)|\le Ce^{-\eta\tau}$;
+\item the Laplace transform of $k$ is $e^{-Ks}/h(s)-\frac12\bigl(B_*/(s-i)+\overline{B_*}/(s+i)\bigr)$, holomorphic on $\Re s>-\eta$; its value on the imaginary axis is the $s=0$ case of the transfer function of~\cite[(6.2)]{LMpaper}, and $\int k=1+\Im B_*\in(0.41,0.425)$;
+\item $\int_0^\infty|k|\le1.05$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+A root with $\Re s\ge0$ has $|s|=e^{-K\Re s}\le1$. The verifier \code{spectrum.py} excludes roots from all boxes of side $1/128$ covering $[0,1]\times[-1,1]$ outside the discs of radius $0.1$ about $\pm i$, and shows $|h'(s)-h'(\pm i)|<|h'(\pm i)|$ on boxes covering these discs, so that $h$ is injective there (Noshiro--Warschawski); $h'(\pm i)=1\pm iK\ne0$. Every root with $\Re s\ge-1$ has $|s|\le e^K$, so finitely many lie in $\Re s\ge-1$, and some $\eta\in(0,1)$ leaves only $\pm i$ in $\Re s\ge-\eta$.
+
+(a) For $\Re s>1$, $\mathcal L\rho=1/h$. The function $G=1/h-1/(s+1)=(1-e^{-Ks})/(h(s)(s+1))$ is $O(|\Im s|^{-2})$ uniformly in $-\eta\le\Re s\le2$, and on $\Re s=2$ it is the Fourier transform of the integrable function $e^{-2t}(\rho(t)-e^{-t})\one_{t\ge0}$. Fourier inversion and the residue theorem move the inversion line to $\Re s=-\eta$; with $h'(i)=1+iK$ this gives $\rho(t)=2\Re\bigl(e^{it}/(1+iK)\bigr)+O(e^{-\eta t})$. For $\rho(t-K)$ the residues of $e^{-Ks}/h(s)$ at $\pm i$ are $-i/(1+iK)=B_*/2$ and its conjugate, and their contributions sum to $\Re(B_*e^{it})$. Hence $|k(\tau)|\le Ce^{-\eta\tau}$.
+
+(b) The transform identity holds for $\Re s>1$ by direct computation and extends by the identity theorem, since both sides are holomorphic on $\Re s>-\eta$ after the cancellation of the poles. At $s=0$ the subtracted term equals $-\Im B_*$; the enclosure of $1+\Im B_*$ is checked by \code{continuous\_checks.py}.
+
+(c) For $d\ge23$ let $h_d=K/(d+\frac12)=\theta$ and let $H_m$ be the coefficients of the discrete residual kernel of~\cite[Section~6.1]{LMpaper}: $H_0=-\Re L$ with $L=2\beta_0\lambda/(1+\lambda)$, and for $m\ge1$
+\[
+ H_m=A\,x_{m-d-1}\one_{m>d}-2\Re(\beta_0\lambda^m),
+\]
+where $x_j$ is the discrete fundamental solution, $x_{j+1}=x_j-Ax_{j-d}$ with $x_j=1$ for $0\le j\le d$. (This formula, stated in~\cite{LMpaper} for $1\le m\le3d$, holds for all $m\ge1$: the subtracted critical part $\frac12B_*/(q-i)$ with $q=(z-1)/(t(z+1))$ has coefficients $B_*\sin\theta\,\lambda^m/2=\beta_0\lambda^m$, because $(1+it)/(1-it)=\lambda$ and $B_*=2\beta_0/\sin\theta$.) By induction with Pascal's rule, $x_j=\sum_{n\ge0}(-A)^n\binom{j-nd}{n}$ with zero for upper index below lower index. Set $k_d(t)=H_{\lfloor t/h_d\rfloor}/h_d$. As $d\to\infty$, $A/h_d\to1$, $dh_d\to K$ and $\beta_0/h_d=1/(-K+i(h_d/2)\cot(h_d/2))\to B_*/2$; for fixed $t>K$ with $j=m-d-1$, each term $A^n\binom{j-nd}n$ tends to $(t-K-nK)_+^n/n!$ and only boundedly many $n$ contribute, so $x_j\to\rho(t-K)$. Hence $k_d(t)\to k(t)$ for $t\notin\{0,K\}$. Since $\int|k_d|=\sum_m|H_m|\le1.05$ for every $d\ge23$~\cite[Proposition~6.1]{LMpaper}, Fatou's lemma gives $\int|k|\le1.05$.
+\end{proof}
+
+\begin{lemma}[Representation]\label{lem:rep}
+For every bounded entire solution with values in the box, $r=k*D$ on $\R$.
+\end{lemma}
+\begin{proof}
+For a continuous history $\phi$ on $[-K,0]$ at time $t_0$, the solution for $t\ge t_0$ is
+\[
+ u(t)=p_\phi(t-t_0)+\int_0^{t-t_0}\rho(t-t_0-b)D(t_0+b)\,db,\qquad p_\phi(t)=\rho(t)\phi(0)-\int_{-K}^0\rho(t-K-a)\phi(a)\,da,
+\]
+by the method of steps (substitute $\rho(t-b)=1-\int_b^t\rho(a-b-K)\,da$ and interchange integrals). By (a) of Lemma~\ref{lem:kernel}, for $t\ge K$, $p_\phi(t)=\Re(ie^{it}Z[\phi])+O(e^{-\eta t}\|\phi\|_\infty)$, where $Z[\phi]$ is the coordinate of the history. From $Z'=iZ+B_*D$, $Z(t)=e^{iT}Z[\phi]+B_*\int_0^Te^{is}D(t-s)\,ds$ with $T=t-t_0$. Subtracting the real part from $y(t)=u(t-K)$, and using $\rho(s-K)=0$ for $s<K$ and $ie^{-iK}=1$,
+\[
+ r(t)=p_\phi(T-K)-\Re\bigl(e^{iT}Z[\phi]\bigr)+\int_0^Tk(s)D(t-s)\,ds .
+\]
+The first two terms are $O(e^{-\eta T}\|\phi\|_\infty)$, and the histories are bounded; letting $t_0\to-\infty$ gives $r=k*D$ by absolute convergence.
+\end{proof}
+
+\subsection{Bounds and inequalities on entire solutions}
+By Lemma~\ref{lem:rep} and Lemma~\ref{lem:kernel}(b),(c), with $D\in(-0.334,0.002)$, $r\in[-0.24695,0.10834]$ as in Proposition~\ref{prop:four}, so $r^2+0.139r-0.0271<0$. The coordinate satisfies $|v|\le\max(0.872,0.553)\bigl(|\Im B_*|+\int_0^K|\Re(B_*e^{ia})|\,da\bigr)\le1.0834$, so $v^2<1.174<1.23$ (\code{continuous\_checks.py}).
+
+The frequency inequality at $s=0$ (Proposition~\ref{prop:iqc}) is, with $u$ the real frequency, the statement that
+\[
+ \mathsf C(u)=\begin{pmatrix}\mathsf H(u)&0\\1&0\\0&I_3\\0&iuI_3-M_2\end{pmatrix},\qquad \mathsf H(u)=\frac1{1+iue^{iKu}}-\frac12\Bigl(\frac{B_*}{i(u-1)}+\frac{\overline{B_*}}{i(u+1)}\Bigr),
+\]
+makes $-\mathsf C^*S\mathsf C$ positive semidefinite for all real $u$. Indeed at $s=0$ the quantities $l=\cos(us)$ and $m_1=\sin(us)/\tan s$ of~\cite[Proposition~6.2]{LMpaper} become $1$ and $u$, and the transfer function becomes $\mathsf H(u)$, which is the Fourier transform of $k$ by Lemma~\ref{lem:kernel}(b). The pointwise inequality at $\varrho=0$ (Proposition~\ref{prop:pointwise}) gives
+\begin{equation}\label{eq:F3}
+ -\frac{d}{d\tau}V(Z)+S[\xi]\ge\epsilon E,\qquad E=r^2+y^4+v^4+\delta(y^2+v^2),\qquad \xi=(r,D,W,W'-M_2W),
+\end{equation}
+with $W=\mathbf m(Z)$, at every time.
+
+\subsection{Exclusion}
+\begin{proposition}\label{prop:cexcl}
+For $0.95K<\kappa\le K$, every bounded entire solution with values in the box is zero.
+\end{proposition}
+\begin{proof}
+For real $a\in L^2(\R)$ and $b\in H^1(\R;\R^3)$ put $\Xi(a,b)=(k*a,a,b,b'-M_2b)$. Its Fourier transform is $\mathsf C(w)(\hat a,\hat b)^T$, so by Plancherel
+\begin{equation}\label{eq:plancherel}
+ \int_\R S[\Xi(a,b)]\,dt=\frac1{2\pi}\int_\R q^*\mathsf C^*S\mathsf Cq\,dw\le0,\qquad q=(\hat a,\hat b).
+\end{equation}
+Let $\chi_N=\min(1,(N+1-|t|)_+)$. Then $\xi_N=\Xi(\chi_ND,\chi_NW)$ differs from $\chi_N\xi$ by $(e_N,0,0,\chi_N'W)$ with $e_N=k*(\chi_ND)-\chi_Nr$; by Lemma~\ref{lem:rep}, $\|e_N\|_1\le2\|D\|_\infty\int_0^\infty s|k(s)|\,ds$, finite by Lemma~\ref{lem:kernel}(a), and $\|\chi_N'W\|_1\le2\|W\|_\infty$. Since all signals are bounded and $S[\cdot]$ is locally Lipschitz, $\int_{-N}^NS[\xi]\le C_1$ uniformly in $N$. Integrating~\eqref{eq:F3} over $[-N,N]$ and using boundedness of $V(Z)$ gives $\epsilon\int_{-N}^NE\le2\|V(Z)\|_\infty+C_1$, hence $E\in L^1(\R)$. The signals $y,v,r$ are Lipschitz, so they tend to zero at $\pm\infty$; hence $u$, $x=y-r$, $Z$ and $W$ tend to zero.
+
+Now $|D|\le\delta|y|+Cy^2$ on the box, because $D=\delta y-(1-\delta)(y^2/2+k(y)y^3)$ with $k$ bounded; so $D^2\le2C'(\delta y^2+y^4)$ and $D\in L^2$. Also $r\in L^2\cap L^\infty\subset L^4$, $x=y-r$ and $v$ lie in $L^4$, so $W\in L^2$, and $|W'|\le C''(|Z|^2+|Z||D|)$ gives $W'\in L^2$. Thus $\xi=\Xi(D,W)$ with admissible inputs, $S[\xi]\in L^1$, and integrating~\eqref{eq:F3} over $\R$, with $V(Z(\pm N))\to0$, gives $\epsilon\int_\R E\le\int_\R S[\xi]\le0$ by~\eqref{eq:plancherel}. So $E\equiv0$, $y\equiv0$, and $u\equiv0$. This argument is valid at $\delta=0$, that is $\kappa=K$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:cont}}
+By Lemma~\ref{lem:comega} and Section~\ref{sec:cbox}, attraction holds for $\kappa\le0.95K$, and for $0.95K<\kappa\le K$ it reduces to Proposition~\ref{prop:cexcl}. For $\kappa<K$, Lemma~\ref{lem:linear} adds exponential stability, so the zero solution is globally asymptotically stable. For $f=f_c$ use Lemma~\ref{lem:fc}. \qed
+
+\section{Applications}\label{sec:apps}
+
+\begin{proof}[Proof of Corollary~\ref{cor:dhkt}]
+For $-0.3\le c<0$, $f_c$ is $C^\infty$ and increasing on $\R$ (by~\eqref{eq:diffid}, $f_c'>0$ there), with $f_c(-\infty)=\log(1-c)/c$ finite. Hence $g(x)=\kappa f_c(-x)$ is $C^3$, $xg(x)<0$ for $x\ne0$, $g'(0)=-\kappa<0$, $g$ has no critical point and is bounded below by $\kappa\log(1-c)/c$, and $Sg(x)=Sf_c(-x)<0$ by~\eqref{eq:schwarz}, since the Schwarzian is invariant under affine changes of the dependent variable and under $x\mapsto-x$. So (H) holds and $g''(0)=\kappa\ne0$. With $y=-x$, $x'(t)=g(x(t-1))$ is $y'(t)=-\kappa f_c(y(t-1))$, and Theorem~\ref{thm:cont} applies. For $-g'(0)=\kappa>37/24$, Theorem~1.4 of~\cite{DHKT26} does not apply, and Corollary~1.7 of~\cite{DHKT26} requires $g''(0)=0$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:food}]
+Put $y=\log(1+x)$, $C=c\alpha$, rescale time by $r$, and set $\kappa=\alpha r/(1+C)$. Then $y'(t)=-\kappa g_0(y(t-1))$ with $g_0(y)=(1+C)(e^y-1)/(1+Ce^y)$, so $g_0'(0)=1$ and $g_0''(0)=(1-C)/(1+C)=\lambda$. With $w=\lambda y$ the equation becomes $w'(t)=-\kappa g(w(t-1))$, $g(w)=\lambda g_0(w/\lambda)$, normalised with $g'(0)=g''(0)=1$. The verifier \code{foodlim\_check.py} proves $g\in\cB_{\rm c}$ for every $C\in[0,0.1]$: on $100$ cells in $C$ it encloses $k$ by Taylor series of order $24$ in ball arithmetic with a Lagrange remainder for $|y|$ small and by direct evaluation elsewhere, and checks the six bands and the range of $D$ on the box, domination $|g|\le|F|$ with equal signs on $[-3,1.71]$, and $g(w)>-(1-C)\ge-1>F(-3)\ge F(w)$ for $w\le-3$; $6{,}135{,}200$ checks in all. Theorem~\ref{thm:cont} gives attraction for $\kappa\le\pi/2$, which is $\alpha r\le\frac\pi2(1+C)$. For $\kappa>\pi/2$ the characteristic equation $s+\kappa e^{-s}=0$ has a root with positive real part, so zero is unstable.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:wright}]
+With $y=\log(1+x)$, Wright's equation becomes $y'(t)=-\kappa f_0(y(t-1))$, and $f_0\in\cB_{\rm c}$ by Lemma~\ref{lem:fc}.
+\end{proof}
+
+\begin{remark}[What the Wright case uses]
+Corollary~\ref{cor:wright} uses the confinement of Lemma~\ref{lem:cexc}, the frequency inequality at $s=0$, the Bernstein certificate at $\varrho=0$, the spectral check of Lemma~\ref{lem:kernel} and the $L^1$ bound imported from the discrete kernel by Fatou's lemma. It does not use the reduction to slowly oscillating periodic solutions or the continuation methods of~\cite{BCKN14,vdBJ18}, and it does not prove Lyapunov stability at $\kappa=\pi/2$.
+\end{remark}
+
+\section{Reproduction and assurance}\label{sec:assurance}
+
+\subsection{Verifiers}
+All checks use Arb ball arithmetic~\cite{Arb} through python-flint 0.9.0 (FLINT 3.6.0), at 128--200 bits, with exact rational inputs; sympy is used for the symbolic identities. Every check fails by raising an exception, also under Python optimisation (no \code{assert}), and must print a case-specific success line. Semidefinite solvers only proposed the matrices in \code{supply.json} and \code{gram.json.gz}; no solver output is accepted as evidence.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{ll}
+\toprule
+Statement & Verifier\\
+\midrule
+Identities for $f_c$, Corollary~\ref{cor:bellows}, \eqref{eq:schwarz} & \code{step1/corollary.py}\\
+Lemma~\ref{lem:fc}, Propositions~\ref{prop:box}, \ref{prop:four} & \code{step2/cert/bounds.py}\\
+Proposition~\ref{prop:iqc} & \code{step2/cert/frequency.py} with \code{supply.json}\\
+Proposition~\ref{prop:pointwise} & \code{step2/cert/state.py} with \code{gram.json.gz}, \code{supply.json}\\
+Interpolation error & \code{step2/cert/interp.py}\\
+Lemma~\ref{lem:cubic}, domination radius in Lemma~\ref{lem:omega} & \code{step2/cert/classchecks.py}\\
+Normal-form identity at $d=23$ (control) & \code{step2/cert/controls.py}\\
+Lemma~\ref{lem:kernel} (spectrum) & \code{step3/spectrum.py}\\
+Lemma~\ref{lem:cexc} cell test, bounds on $v$ and $\int k$ & \code{step3/continuous\_checks.py}\\
+Corollary~\ref{cor:food} membership & \code{step3/foodlim\_check.py}\\
+Independent cell test of Proposition~\ref{prop:box} & \code{step2/falsify/sec3\_cells.py}\\
+\bottomrule
+\end{tabular}
+\caption{Verifiers in the accompanying bundle.}\label{tab:verifiers}
+\end{table}
+
+\emph{Negative controls.} The driver requires each of six deliberate corruptions to be rejected with its specific diagnostic: strength $\alpha=(1+10^{-9})A$ at $d=23$ gives a negative quadratic coefficient in the pointwise test; adding $0.001$ to $h_{20}$ violates the homological identity; reversing the sign of the supply matrix fails the high-frequency test; replacing a Gram diagonal entry by $-1$ fails its pivot; multiplying the interpolation bound by $10^{10}$ exceeds the allowance; and the value $c_{\rm eff}=0.69$ violates the normal-form inequality of Lemma~\ref{lem:cubic}.
+
+\emph{Replay.} The bundle driver \code{verify.sh full} runs every verifier above and all controls, single-threaded, from any location; \code{verify.sh quick} omits the two longest runs (the frequency test and the food-limited membership check). Input data are pinned by SHA-256. Recorded timings are given in the bundle.
+
+\subsection{Assurance}
+The proofs are computer-assisted and have not been refereed or formally verified. The reductions (limit sets, normal form, confinement, the continuous kernel and representation lemmas, and the exclusion arguments) are proved in the text.
+
+The arguments and verifiers were developed with the assistance of AI systems. The analytic lemmas of Section~\ref{sec:cont} (kernel, representation, exclusion) were drafted with AI assistance and checked line by line. The whole package, text and code, then underwent an AI-assisted adversarial review by a model different from the one used for development, which replayed the verifiers. It found no counterexample to any of the model-specific statements and identified gaps that are repaired here: continuity of the class on the whole range in Lemma~\ref{lem:omega}, the normal-form sign over the whole band and all delays (Lemma~\ref{lem:cubic}), the domination radius $1.739$, the normalisation statement, the explicit Schwarzian identity~\eqref{eq:schwarz}, the exact form of the conjectures, the bounded wording of priority, self-contained proofs of the limit-set and linearisation facts in Section~\ref{sec:climit}, and the portability and consistency of the replay package. Independent re-implementations by the developers (a separate ball-arithmetic cell test for Proposition~\ref{prop:box}, a floating-point whole-box check of~\eqref{eq:six} with minimal normalised margin about $0.0017$, and floating-point evaluations of the continuous kernel) are falsification attempts, not proofs.
+
+\emph{Prior-art search.} The search was bounded: forward citations in OpenAlex of~\cite{GKL90}, \cite{LTT03}, \cite{LPRTT03}, \cite{DHKT26}, \cite{LTT06} and related works; keyword searches of arXiv metadata (one query failed on rate limits) and of arXiv full text through a web search engine; the Hexagon, Zenodo and GitHub search interfaces; and the AIM problem list. It found no statement of global attractivity up to $\pi/2$ for the food-limited equation with $C>0$, and no resolution of~\cite[Conjecture~4.8]{LTT06} or of~\cite[Conjecture~1]{DHKT26} for the families above. Searches cannot prove a negative; we describe these cases as not found in that search.
+
+\emph{Limitations.} The band is a fixed, explicitly certified set; feedbacks outside it, delays $d\le22$ and the full conjectures are not addressed. The $L^1$ bound for the continuous kernel is imported from the discrete bound by Fatou's lemma; a direct continuous computation would give a second route; floating-point computations (ours and an independent one) give values near $0.86$--$0.87$, which are not used in the proof.
+
+\subsection*{Licence}
+The text of this paper is dedicated to the public domain under CC0~1.0. The code in the bundle is released under the MIT licence.
+
+\begin{thebibliography}{99}
+
+\bibitem{AIM322} American Institute of Mathematics, AIM Problem Lists, problem 322 (generalised Wright conjecture, listed as open), accessed December 2026.
+
+\bibitem{BCKN14} B. Bánhelyi, T. Csendes, T. Krisztin and A. Neumaier, \emph{Global attractivity of the zero solution for Wright's equation}, SIAM J. Appl. Dyn. Syst. \textbf{13} (2014), 537--563. \url{https://doi.org/10.1137/120904226}
+
+\bibitem{vdBJ18} J. B. van den Berg and J. Jaquette, \emph{A proof of Wright's conjecture}, J. Differential Equations \textbf{264} (2018), 7412--7462. \url{https://doi.org/10.1016/j.jde.2018.02.018}; arXiv:1704.00029.
+
+\bibitem{DHKT26} M. Díaz, K. Hasík, J. Kopfová and S. Trofimchuk, \emph{Global stability of Wright-type equations with negative Schwarzian}, SIAM J. Appl. Dyn. Syst. (2026). \url{https://doi.org/10.1137/25M1737298}; arXiv:2502.15965.
+
+\bibitem{GKL88} K. Gopalsamy, M. R. S. Kulenović and G. Ladas, \emph{Time lags in a ``food-limited'' population model}, Appl. Anal. \textbf{31} (1988), 225--237. \url{https://doi.org/10.1080/00036818808839826}
+
+\bibitem{GKL90} K. Gopalsamy, M. R. S. Kulenović and G. Ladas, \emph{Environmental periodicity and time delays in a ``food-limited'' population model}, J. Math. Anal. Appl. \textbf{147} (1990), 545--555. \url{https://doi.org/10.1016/0022-247x(90)90369-q}
+
+\bibitem{Arb} F. Johansson, \emph{Arb: efficient arbitrary-precision midpoint-radius interval arithmetic}, IEEE Trans. Comput. \textbf{66} (2017), 1281--1292. \url{https://doi.org/10.1109/tc.2017.2690633}
+
+\bibitem{LMpaper} Anonymous, \emph{Local stability implies global stability for the delayed Ricker, logistic and Pielou equations at every delay}, Evidence Press, 2026. \url{https://doi.org/10.5281/zenodo.25544168}
+
+\bibitem{LPRTT03} E. Liz, M. Pinto, G. Robledo, S. Trofimchuk and V. Tkachenko, \emph{Wright type delay differential equations with negative Schwarzian}, Discrete Contin. Dyn. Syst. \textbf{9} (2003), 309--321. \url{https://doi.org/10.3934/dcds.2003.9.309}; arXiv:math/0111285.
+
+\bibitem{LTT03} E. Liz, V. Tkachenko and S. Trofimchuk, \emph{A global stability criterion for scalar functional differential equations}, SIAM J. Math. Anal. \textbf{35} (2003), 596--622. \url{https://doi.org/10.1137/s0036141001399222}
+
+\bibitem{LTT06} E. Liz, V. Tkachenko and S. Trofimchuk, \emph{Global stability in discrete population models with delayed-density dependence}, Math. Biosci. \textbf{199} (2006), 26--37. \url{https://doi.org/10.1016/j.mbs.2005.03.016}
+
+\bibitem{Wright55} E. M. Wright, \emph{A non-linear difference-differential equation}, J. Reine Angew. Math. \textbf{194} (1955), 66--87. \url{https://doi.org/10.1515/crll.1955.194.66}
+
+\end{thebibliography}
+
+\end{document}

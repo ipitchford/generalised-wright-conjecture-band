@@ -1,0 +1,50 @@
+PASS environment (Python 3.13.5, pinned packages)
+=== step1 corollary.py
+PASS corollary thresholds
+PASS corollary 13/3: c >= -0.3 iff alpha <= 3b/13; 13A(23)/3 = [0.28959647 +/- 2.61e-9]
+PASS Schwarzian identity S f_c = (c-1)^2 e^{cy}(2c e^y - e^{cy}) / (2 (c e^y - e^{cy})^2) < 0 for c < 0 (exact)
+PASS Bellows: c = -alpha/(b gam - alpha), alpha = b gam x*^gam/(1+x*^gam); theta-logistic: c = alpha/(gam+alpha), alpha = gam (a-1) (theta-logistic checked at 2 rational points)
+=== step2/cert bounds.py
+PASS excursion high survivor cells 5888
+PASS feedback cells 28504
+PASS norms v^2 < [1.22622353333697146474885023217084770246370 +/- 1.82e-42] r in [-0.246950000000000000000000000000000000000000 +/- 2.33e-44] [0.108340000000000000000000000000000000000000 +/- 3.28e-44]
+seconds 1.103 maxrss_bytes 25608192
+=== step2/cert state.py
+PASS state 17550
+seconds 8.929 maxrss_bytes 88489984
+=== step2/cert interp.py
+PASS control: complex coefficients agree with state.coeff at real nodes
+coefficient bound on |p| = .25, |delta| <= .1 (square), all blocks: Mc <= 4.22390878945589065551757812500000000000000
+interpolation error <= [1.00473654631873827219813358115947319151652e-15 +/- 1.66e-57]
+PASS interpolation: error < 1e-6 for every monomial (structural zeros: |c|/(delta/.05) < 1e-6 too)
+=== step2/cert classchecks.py
+PASS class normal form: c_eff in [-0.31600 +/- 1e-10] [0.20000 +/- 3e-10] < 1 - 1/pi; Re gamma < 0 (analytic, all d; control d = 23..3000)
+PASS class domination radius: (d+1)A*cap <= 24pi/47*cap = [1.7381048 +/- 3.42e-8] < 1.739
+=== step2/cert controls.py
+PASS local
+=== control step2/cert controls.py above
+ValueError: negative quadratic
+=== control step2/cert controls.py coefficient
+ValueError: homological residual
+=== control step2/cert frequency.py sign
+ValueError: tail
+=== control step2/cert state.py gram
+ValueError: ('state pivot', 0, 0, 0, 0, 0)
+=== control step2/cert interp.py fault
+ValueError: ('interpolation error too large', [1.00473654631873827219813358115947319151652e-5 +/- 1.64e-47])
+=== control step2/cert classchecks.py fault
+ValueError: ('normal form: analytic inequality fails', [0.690000000000000000000000000000000000000000 +/- 3.61e-45])
+=== step2/falsify sec3_cells.py
+[b=A] C0=[1.5731000000000000000000000000000000000 +/- 1.01e-38]: cells 10835 on (0, pmax=[1.0834595299851660879045930551294282673 +/- 3.14e-38]); survivors 5888; max q* upper [1.4479591359014420163387913656163603290 +/- 3.79e-38]; problems []
+   surviving p-range: (0.0, 0.5888]; max u L(u) = [0.87147723706546500292976841701149623997 +/- 3.49e-39] (claim < .872);  max u H = [0.55252843120181289966469999775621801825 +/- 3.20e-39] (claim < .553)
+   survivors contiguous from p=0: True
+PASS sec3 cells: low 0 survivors, high survivors contiguous and inside the box
+=== step3 spectrum.py
+PASS spectrum: only roots of s+exp(-pi s/2) with Re s >= 0 are +-i, simple; boxes skipped near +-i: 230
+=== step3 continuous_checks.py
+PASS continuous v: |v| <= [1.08334796024212403465472990985171769036745 +/- 3.69e-42]  v^2 < [1.17364280296472743475268920993098961520055 +/- 8.10e-43] < 1.23
+PASS H_c(0) = 1 + Im B* = [0.4231991217 +/- 1.60e-11]
+PASS continuous confinement: kappa <= .95 pi/2 no survivors; kappa <= pi/2 survivors 5810 inside box
+PASS residue: B*/(2i) is the residue of 1/(1+i w e^{iKw}) at w=1
+PASS verify.sh quick in 17 s
+./bundle/verify.sh quick  15.09s user 0.64s system 90% cpu 17.387 total

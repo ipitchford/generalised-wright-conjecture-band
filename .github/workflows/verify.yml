@@ -1,0 +1,30 @@
+name: verify
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13.5"
+      - name: Digests of every shipped file
+        run: sha256sum -c --strict SHA256SUMS
+      - name: Dependencies (pinned to the versions of the release replay)
+        run: python -m pip install --disable-pip-version-check -r requirements.txt
+      - name: Quick verification (every check except the two longest; all six negative controls; pass markers only, timings not compared)
+        run: |
+          set -euo pipefail
+          PYTHON="$(command -v python)" ./verify.sh quick | tee "${RUNNER_TEMP:-/tmp}/quick.out"
+          tail -1 "${RUNNER_TEMP:-/tmp}/quick.out" | grep -qE '^PASS verify.sh quick in [0-9]+ s$'

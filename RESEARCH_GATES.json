@@ -1,0 +1,190 @@
+{
+ "schemaVersion": "1.0",
+ "provenance": "Compiled 23 December 2026 for 0.1.0-candidate from the paper and the prior-art sweep of 23 December 2026. It records scrutiny performed, not historical priority; a negative search is not proof of novelty.",
+ "contributionMap": [
+  {
+   "claim": "Theorem 1.1: for d >= 23 and every feedback f in the certified band B_d (containing f_c, -0.3 <= c <= 0.15), the zero solution of Y_{n+1} - Y_n = -alpha f(Y_{n-d}) is globally asymptotically stable iff 0 < alpha <= A(d) = 2 sin(pi/(4d+2)); Corollary 1.2 for the delayed Hassell, Maynard Smith-Slatkin and Bellows maps with b gamma >= 13A(d)/3",
+   "unit": "statement",
+   "paperLocation": "Section 1, Theorem 1.1 and Corollary 1.2; proofs in Sections 2 and 3",
+   "searches": [
+    {
+     "date": "2026-12-23",
+     "corpus": "prior-art sweep of 23 December 2026: OpenAlex forward citations (all years, 230 unique citing works) of Gopalsamy-Kulenovic-Ladas 1990, Liz-Tkachenko-Trofimchuk 2003 and 2006, Liz-Pinto-Robledo-Trofimchuk-Tkachenko 2003, So-Yu 1998 and Diaz-Hasik-Kopfova-Trofimchuk; arXiv API metadata (one query, abs:\"Wright equation\", failed on HTTP 429 and was not retried); arXiv papers through a web search engine; Hexagon, Zenodo and GitHub search interfaces; AIM problem list",
+     "query": "citing works of Liz-Tkachenko-Trofimchuk 2006 (Conjecture 4.8, 5 citing works since 2024); delayed Hassell / Maynard Smith-Slatkin / Bellows global stability; negative Schwarzian delay"
+    },
+    {
+     "date": "2026-12-23",
+     "corpus": "Evidence Press catalogue (feed.json), 23 December 2026",
+     "query": "Levin-May; Ricker; delayed population model; Wright"
+    }
+   ],
+   "closestPriorWork": "Evidence Press Levin-May release (doi:10.5281/zenodo.25544168: delayed Ricker, logistic and Pielou equations at every delay); Liz-Tkachenko-Trofimchuk 2006 (Conjecture 4.8 and partial results)",
+   "verdict": "new-in-bounded-search",
+   "verdictNote": "cases of LTT Conjecture 4.8 not found in the bounded prior-art search (a negative search of limited scope is not proof of novelty); no priority claim"
+  },
+  {
+   "claim": "Theorem 1.3 and Corollary 1.4: for f in the continuous band and 0 < kappa <= pi/2 every solution of y'(t) = -kappa f(y(t-1)) tends to zero (GAS for kappa < pi/2); hence the generalised Wright conjecture (LPRTT Conjecture 1.2; DHKT Conjecture 1; AIM problem 322) holds for g(x) = kappa f_c(-x), -0.3 <= c < 0, including 37/24 < -g'(0) <= pi/2",
+   "unit": "statement",
+   "paperLocation": "Section 1, Theorem 1.3 and Corollary 1.4; proofs in Sections 4 and 5",
+   "searches": [
+    {
+     "date": "2026-12-23",
+     "corpus": "prior-art sweep of 23 December 2026: OpenAlex forward citations (all years, 230 unique citing works) of Gopalsamy-Kulenovic-Ladas 1990, Liz-Tkachenko-Trofimchuk 2003 and 2006, Liz-Pinto-Robledo-Trofimchuk-Tkachenko 2003, So-Yu 1998 and Diaz-Hasik-Kopfova-Trofimchuk; arXiv API metadata (one query, abs:\"Wright equation\", failed on HTTP 429 and was not retried); arXiv papers through a web search engine; Hexagon, Zenodo and GitHub search interfaces; AIM problem list",
+     "query": "Wright-type; generalised Wright conjecture; negative Schwarzian delay; slowly oscillating global attractor; Yorke and Wright 3/2; AIM problem 322"
+    }
+   ],
+   "closestPriorWork": "Diaz-Hasik-Kopfova-Trofimchuk 2026 (Theorem 1.4: -g'(0) <= 37/24; Corollary 1.7: g''(0) = 0); Liz-Pinto-Robledo-Trofimchuk-Tkachenko 2003 (3/2)",
+   "verdict": "new-in-bounded-search",
+   "verdictNote": "cases of the generalised Wright conjecture not found in the bounded prior-art search (a negative search of limited scope is not proof of novelty); no priority claim; at kappa = pi/2 the conclusion is global attractivity only"
+  },
+  {
+   "claim": "Corollary 1.5: for the food-limited equation with 0 <= c alpha <= 0.1, every solution tends to zero iff alpha r <= (pi/2)(1 + c alpha)",
+   "unit": "statement",
+   "paperLocation": "Section 1, Corollary 1.5; proof in Section 5",
+   "searches": [
+    {
+     "date": "2026-12-23",
+     "corpus": "prior-art sweep of 23 December 2026: OpenAlex forward citations (all years, 230 unique citing works) of Gopalsamy-Kulenovic-Ladas 1990, Liz-Tkachenko-Trofimchuk 2003 and 2006, Liz-Pinto-Robledo-Trofimchuk-Tkachenko 2003, So-Yu 1998 and Diaz-Hasik-Kopfova-Trofimchuk; arXiv API metadata (one query, abs:\"Wright equation\", failed on HTTP 429 and was not retried); arXiv papers through a web search engine; Hexagon, Zenodo and GitHub search interfaces; AIM problem list",
+     "query": "food-limited; food limited; Michaelis-Menten delay stability; 3/2 delay global stability; ti:food AND abs:delay"
+    }
+   ],
+   "closestPriorWork": "Liz-Pinto-Robledo-Trofimchuk-Tkachenko 2003 (alpha r <= (3/2)(1 + c alpha)); Diaz-Hasik-Kopfova-Trofimchuk 2026 (37/24 via the class (H)); Gopalsamy-Kulenovic-Ladas 1988 and 1990",
+   "verdict": "new-in-bounded-search",
+   "verdictNote": "new only for 0 < c alpha <= 0.1 (c alpha = 0 is Wright's equation, van den Berg-Jaquette 2018); not found in the bounded prior-art search (a negative search of limited scope is not proof of novelty); no priority claim"
+  },
+  {
+   "claim": "Corollary 1.6: global attractivity part of Wright's conjecture for 0 < kappa <= pi/2 (c = 0)",
+   "unit": "statement",
+   "paperLocation": "Section 1, Corollary 1.6 and Remark in Section 5",
+   "searches": [
+    {
+     "date": "2026-12-23",
+     "corpus": "prior-art sweep of 23 December 2026: OpenAlex forward citations (all years, 230 unique citing works) of Gopalsamy-Kulenovic-Ladas 1990, Liz-Tkachenko-Trofimchuk 2003 and 2006, Liz-Pinto-Robledo-Trofimchuk-Tkachenko 2003, So-Yu 1998 and Diaz-Hasik-Kopfova-Trofimchuk; arXiv API metadata (one query, abs:\"Wright equation\", failed on HTTP 429 and was not retried); arXiv papers through a web search engine; Hexagon, Zenodo and GitHub search interfaces; AIM problem list",
+     "query": "Wright equation global attractivity; Wright conjecture proof"
+    }
+   ],
+   "closestPriorWork": "van den Berg-Jaquette 2018 (proof of Wright's conjecture); Banhelyi-Csendes-Krisztin-Neumaier 2014",
+   "verdict": "known-cited",
+   "verdictNote": "known result; an independent proof route is given; van den Berg and Jaquette have priority"
+  },
+  {
+   "claim": "Method: integral quadratic constraint plus pointwise Gram/Bernstein certificate over a certified feedback band, passed to continuous time at theta = 0",
+   "unit": "method",
+   "paperLocation": "Section 1 (method paragraph), Sections 3 and 4",
+   "searches": [
+    {
+     "date": "2026-12-23",
+     "corpus": "Evidence Press catalogue (feed.json), 23 December 2026",
+     "query": "Levin-May all delays"
+    }
+   ],
+   "closestPriorWork": "Evidence Press Levin-May release (doi:10.5281/zenodo.25544168), whose uniform large-delay argument is extended",
+   "verdict": "partially-known-cited",
+   "verdictNote": "extension of the cited method to a band of feedbacks and to continuous time; no new general method is claimed"
+  }
+ ],
+ "sourcesReadInFull": [
+  {
+   "citation": "M. Diaz, K. Hasik, J. Kopfova and S. Trofimchuk, Global stability of Wright-type equations with negative Schwarzian, SIAM J. Appl. Dyn. Syst. (2026); arXiv:2502.15965",
+   "usedFor": "exact form of Conjecture 1, hypotheses (H), Theorem 1.4 and Corollary 1.7",
+   "readWhat": "Conjecture 1, hypotheses (H), Theorem 1.4 and Corollary 1.7 in the arXiv paper (2502.15965); their exact form was rechecked during the AI-assisted adversarial review",
+   "evidenceLocator": "https://doi.org/10.1137/25M1737298",
+   "date": "2026-12-23"
+  },
+  {
+   "citation": "E. Liz, M. Pinto, G. Robledo, S. Trofimchuk and V. Tkachenko, Wright type delay differential equations with negative Schwarzian, DCDS 9 (2003); arXiv:math/0111285",
+   "usedFor": "Conjecture 1.2 and the 3/2 food-limited criterion",
+   "readWhat": "Conjecture 1.2 and the food-limited example in the arXiv paper (math/0111285)",
+   "evidenceLocator": "https://doi.org/10.3934/dcds.2003.9.309",
+   "date": "2026-12-23"
+  },
+  {
+   "citation": "E. Liz, V. Tkachenko and S. Trofimchuk, Global stability in discrete population models with delayed-density dependence, Math. Biosci. 199 (2006)",
+   "usedFor": "Conjecture 4.8",
+   "readWhat": "statement of Conjecture 4.8 and its setting; its citing works since 2024 were examined in the sweep",
+   "evidenceLocator": "https://doi.org/10.1016/j.mbs.2005.03.016",
+   "date": "2026-12-23"
+  },
+  {
+   "citation": "J. B. van den Berg and J. Jaquette, A proof of Wright's conjecture, J. Differential Equations 264 (2018); arXiv:1704.00029",
+   "usedFor": "priority for Wright's conjecture; independence of the present route",
+   "readWhat": "main theorem and method overview in the arXiv paper (1704.00029)",
+   "evidenceLocator": "https://doi.org/10.1016/j.jde.2018.02.018",
+   "date": "2026-12-23"
+  },
+  {
+   "citation": "Evidence Press, Local stability implies global stability for the delayed Ricker, logistic and Pielou equations at every delay (2026)",
+   "usedFor": "the uniform large-delay argument reused and extended (Sections 4.1, 4.3 and 6 there)",
+   "readWhat": "in full (earlier release by the same producer); Sections 4.1, 4.3, 6 and Remark 8.1 are used",
+   "evidenceLocator": "https://doi.org/10.5281/zenodo.25544168",
+   "date": "2026-12-23"
+  }
+ ],
+ "limitationTriage": [
+  {
+   "limitation": "Delays d <= 22 are not covered by the discrete band theorem",
+   "closingQuestion": "Does the band result extend to every delay d >= 1?",
+   "triedOrSearched": "the parent release treats small delays model by model with finite certificates",
+   "estimatedCost": "one certificate campaign per delay",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "outside the stated theorem",
+   "whyNotClosedNow": "Section 6, Limitations"
+  },
+  {
+   "limitation": "Feedbacks outside the certified band, and the full conjectures, are not addressed",
+   "closingQuestion": "Can the band be widened to the whole negative-Schwarzian class?",
+   "triedOrSearched": "the band is fixed by six slanted enclosures and domination by f_0.15",
+   "estimatedCost": "new certificates and a new comparison feedback",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "open research question",
+   "whyNotClosedNow": "Section 6, Limitations"
+  },
+  {
+   "limitation": "At kappa = pi/2 only global attractivity is proved; Lyapunov stability there is not claimed",
+   "closingQuestion": "Is the zero solution Lyapunov stable at kappa = pi/2 for the band?",
+   "triedOrSearched": "the critical normal form is analysed for the discrete endpoint only",
+   "estimatedCost": "a centre-manifold analysis at the continuous endpoint",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "not needed for the attractivity statement",
+   "whyNotClosedNow": "Theorem 1.3 and Remark in Section 5"
+  },
+  {
+   "limitation": "The L1 bound of the continuous kernel is imported from the discrete bound by Fatou's lemma",
+   "closingQuestion": "Can a direct continuous computation give the bound?",
+   "triedOrSearched": "floating-point evaluations give values near 0.86-0.87, not used in the proof",
+   "estimatedCost": "a verified continuous computation",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "a second route only; the proof is complete without it",
+   "whyNotClosedNow": "Section 6, Limitations"
+  },
+  {
+   "limitation": "Not peer reviewed; not formally verified; checks are internal and AI-assisted",
+   "closingQuestion": "Can a specialist confirm the proof?",
+   "triedOrSearched": "two rounds of AI-assisted adversarial review with all gaps repaired; independent falsification with separately written code; replay of every verifier",
+   "estimatedCost": "external refereeing",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "needs external effort",
+   "whyNotClosedNow": "outside this release"
+  }
+ ],
+ "extensionScout": {
+  "by": "research coordinator, with AI-assisted review",
+  "date": "2026-12-23",
+  "proposals": [
+   "extend the discrete band theorem to delays d <= 22",
+   "widen the band towards the full negative-Schwarzian class",
+   "prove Lyapunov stability at kappa = pi/2",
+   "extend the food-limited threshold beyond c alpha = 0.1"
+  ],
+  "actions": [
+   "small delays and wider bands are stated as limitations, not claimed",
+   "the endpoint statement is attractivity only and says so",
+   "the food-limited range is stated exactly as certified (0 <= c alpha <= 0.1)"
+  ]
+ }
+}

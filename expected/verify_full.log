@@ -1,0 +1,72 @@
+PASS environment (Python 3.13.5, pinned packages)
+PASS input hashes
+== step1 corollary.py exit 0 elapsed 1.5 s
+PASS identities: Hassell and MSS are f_c with c = -alpha/(b-alpha); f'''(0)=1+c
+A(23) = [0.066829954015349141750528715274906614527428308184500786820718 +/- 6.15e-61]  134/9*A(23) = [0.99502375978408722161898309409305403851948814408034504821959 +/- 8.70e-60]  A23/(1-A23) = [0.071616051439834135734455288678552641052748048891993017535770 +/- 8.05e-61]
+ d=23  b_min=134A/9 = [0.99502376 +/- 2.17e-10]
+ d=24  b_min=134A/9 = [0.95442475 +/- 4.36e-9]
+ d=30  b_min=134A/9 = [0.76671565 +/- 1.06e-9]
+ d=50  b_min=134A/9 = [0.46309840 +/- 5.95e-10]
+ d=100  b_min=134A/9 = [0.23270820 +/- 1.78e-9]
+ d=1000  b_min=134A/9 = [0.023375722 +/- 2.87e-10]
+PASS corollary thresholds
+PASS corollary 13/3: c >= -0.3 iff alpha <= 3b/13; 13A(23)/3 = [0.28959647 +/- 2.61e-9]
+PASS Schwarzian identity S f_c = (c-1)^2 e^{cy}(2c e^y - e^{cy}) / (2 (c e^y - e^{cy})^2) < 0 for c < 0 (exact)
+PASS Bellows: c = -alpha/(b gam - alpha), alpha = b gam x*^gam/(1+x*^gam); theta-logistic: c = alpha/(gam+alpha), alpha = gam (a-1) (theta-logistic checked at 2 rational points)
+== step2/cert replay.py exit 0 elapsed 258.4 s
+bounds positive exit 0 elapsed 1.122
+PASS excursion low survivor cells 0
+PASS excursion high survivor cells 5888
+PASS feedback cells 28504
+PASS norms v^2 < [1.22622353333697146474885023217084770246370 +/- 1.82e-42] r in [-0.246950000000000000000000000000000000000000 +/- 2.33e-44] [0.108340000000000000000000000000000000000000 +/- 3.28e-44]
+seconds 1.026 maxrss_bytes 25640960
+frequency positive exit 0 elapsed 245.373
+PASS frequency 5107190
+seconds 245.274 maxrss_bytes 25362432
+state positive exit 0 elapsed 8.378
+PASS state 17550
+seconds 8.283 maxrss_bytes 88801280
+interp positive exit 0 elapsed 0.751
+PASS control: complex coefficients agree with state.coeff at real nodes
+coefficient bound on |p| = .25, |delta| <= .1 (square), all blocks: Mc <= 4.22390878945589065551757812500000000000000
+interpolation error <= [1.00473654631873827219813358115947319151652e-15 +/- 1.66e-57]
+PASS interpolation: error < 1e-6 for every monomial (structural zeros: |c|/(delta/.05) < 1e-6 too)
+classchecks positive exit 0 elapsed 0.114
+PASS class normal form: c_eff in [-0.31600 +/- 1e-10] [0.20000 +/- 3e-10] < 1 - 1/pi; Re gamma < 0 (analytic, all d; control d = 23..3000)
+PASS class domination radius: (d+1)A*cap <= 24pi/47*cap = [1.7381048 +/- 3.42e-8] < 1.739
+controls positive exit 0 elapsed 0.095
+PASS local
+controls above exit 1 elapsed 0.102
+ValueError: negative quadratic
+controls coefficient exit 1 elapsed 0.105
+ValueError: homological residual
+frequency sign exit 1 elapsed 0.097
+ValueError: tail
+state gram exit 1 elapsed 1.243
+ValueError: ('state pivot', 0, 0, 0, 0, 0)
+interp fault exit 1 elapsed 0.804
+ValueError: ('interpolation error too large', [1.00473654631873827219813358115947319151652e-5 +/- 1.64e-47])
+classchecks fault exit 1 elapsed 0.090
+ValueError: ('normal form: analytic inequality fails', [0.690000000000000000000000000000000000000000 +/- 3.61e-45])
+PASS replay elapsed 258.272
+== step2/falsify sec3_cells.py exit 0 elapsed 0.3 s
+max over d of (d+1/2)b+b^2/2: b=.95A -> 1.493994 (<1.495), b=A -> 1.572737 (<1.5731); db>1.45 and b<=.067 checked
+limits: .95*pi/2 = [1.4922565104551517882697556070577638700 +/- 1.17e-38], pi/2 = [1.5707963267948966192313216916397514421 +/- 2.36e-39]
+Qmax=[1.808327668809364610756273674851848277 +/- 5.66e-37]; e^(Qmax*.067)/8+Qmax/8 = [0.3671413582327420739664809050536812071 +/- 1.72e-38] (claim < 1/2)
+(d+1)A*pmax <= 24pi/47*pmax = [1.738104765887616043750971721787864999 +/- 5.01e-37] vs domain [2.2319058645716250612235039284941353777 +/- 5.16e-38]
+[b=.95A] C0=[1.4950000000000000000000000000000000000 +/- 8.00e-39]: cells 10835 on (0, pmax=[1.0834595299851660879045930551294282673 +/- 3.14e-38]); survivors 0; max q* upper [1.2376237876933851932471984530655359937 +/- 1.43e-38]; problems []
+[b=A] C0=[1.5731000000000000000000000000000000000 +/- 1.01e-38]: cells 10835 on (0, pmax=[1.0834595299851660879045930551294282673 +/- 3.14e-38]); survivors 5888; max q* upper [1.4479591359014420163387913656163603290 +/- 3.79e-38]; problems []
+   surviving p-range: (0.0, 0.5888]; max u L(u) = [0.87147723706546500292976841701149623997 +/- 3.49e-39] (claim < .872);  max u H = [0.55252843120181289966469999775621801825 +/- 3.20e-39] (claim < .553)
+   survivors contiguous from p=0: True
+PASS sec3 cells: low 0 survivors, high survivors contiguous and inside the box
+== step3 spectrum.py exit 0 elapsed 0.2 s
+PASS spectrum: only roots of s+exp(-pi s/2) with Re s >= 0 are +-i, simple; boxes skipped near +-i: 230
+== step3 continuous_checks.py exit 0 elapsed 0.4 s
+PASS continuous v: |v| <= [1.08334796024212403465472990985171769036745 +/- 3.69e-42]  v^2 < [1.17364280296472743475268920993098961520055 +/- 8.10e-43] < 1.23
+PASS H_c(0) = 1 + Im B* = [0.4231991217 +/- 1.60e-11]
+PASS continuous confinement: kappa <= .95 pi/2 no survivors; kappa <= pi/2 survivors 5810 inside box
+PASS residue: B*/(2i) is the residue of 1/(1+i w e^{iKw}) at w=1
+== step3 foodlim_check.py 0.1 100 exit 0 elapsed 278.8 s
+PASS food-limited band membership for C in [0, 0.1] (100 C-cells, 6135200 checks)
+PASS replay_all elapsed 539.6 s
+PASS verify.sh full in 540 s

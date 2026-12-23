@@ -1,0 +1,96 @@
+{
+ "title": "Global attractivity at sharp stability thresholds for a band of delayed feedbacks: discrete population models with long delay, Wright-type equations and the food-limited equation",
+ "upload_type": "publication",
+ "publication_type": "preprint",
+ "description": "<p><strong>Unrefereed research candidate.</strong> Global attractivity at sharp stability thresholds for a band of delayed feedbacks: discrete population models with long delay, Wright-type equations and the food-limited equation: New cases of the generalised Wright conjecture up to kappa = pi/2, and a sharp threshold for the food-limited equation.</p><p><strong>Context.</strong> Delayed negative feedback Y_{n+1} - Y_n = -alpha f(Y_{n-d}) in discrete time, and y&#x27;(t) = -kappa f(y(t-1)) in continuous time, is the logarithmic form of many population models. Their equilibria are locally stable exactly for 0 &lt; alpha &lt;= A(d) = 2 sin(pi/(4d+2)) and kappa &lt; pi/2. Several conjectures say that, for feedbacks of negative Schwarzian derivative, local stability already implies global stability: Wright&#x27;s conjecture (proved by van den Berg and Jaquette in 2018), its generalisation to Wright-type equations (Liz, Pinto, Robledo, Trofimchuk and Tkachenko, Conjecture 1.2; Diaz, Hasik, Kopfova and Trofimchuk, Conjecture 1; AIM problem list 322), and the discrete Conjecture 4.8 of Liz, Tkachenko and Trofimchuk.</p><p><strong>Results.</strong> (1) Theorem 1.1 (discrete band): for every delay d &gt;= 23 and every feedback f in an explicit, certified band, the zero solution is globally asymptotically stable if and only if 0 &lt; alpha &lt;= A(d). The band is defined by an enclosure of the cubic remainder of f on a fixed interval and by domination by one comparison feedback; it contains the family f_c, -0.3 &lt;= c &lt;= 0.15, that arises from logarithmic coordinates of classical population models. Corollary 1.2: for the delayed Hassell, Maynard Smith-Slatkin and Bellows maps with d &gt;= 23, local and global stability coincide whenever b gamma &gt;= 13A(d)/3 (in particular for all exponents at least one). (2) Theorem 1.3 (continuous band): for every f in the band and 0 &lt; kappa &lt;= pi/2, every solution tends to zero; for kappa &lt; pi/2 the zero solution is globally asymptotically stable. At kappa = pi/2 the conclusion is global attractivity; Lyapunov stability there is not claimed. (3) Corollary 1.4: the generalised Wright conjecture holds for g(x) = kappa f_c(-x), -0.3 &lt;= c &lt; 0, on the whole range -g&#x27;(0) &lt;= pi/2, including 37/24 &lt; -g&#x27;(0) &lt;= pi/2, which is outside Theorem 1.4 and Corollary 1.7 of Diaz, Hasik, Kopfova and Trofimchuk. Corollary 1.5: for the food-limited equation with 0 &lt;= c alpha &lt;= 0.1, every solution tends to zero if and only if alpha r &lt;= (pi/2)(1 + c alpha), the linear-instability boundary, improving the 3/2 and 37/24 sufficient criteria in that range. Corollary 1.6: at c = 0 the continuous theorem gives an independent proof of the global attractivity part of Wright&#x27;s conjecture, which is known from van den Berg and Jaquette (2018), who have priority.</p><p><strong>Related work.</strong> The proofs extend the uniform large-delay argument of the Evidence Press release on the Levin-May conjecture (local stability implies global stability for the delayed Ricker, logistic and Pielou equations at every delay, doi:10.5281/zenodo.25544168): an integral quadratic constraint combined with a pointwise polynomial certificate, now over a band of feedbacks, and passed to continuous time at the end theta = 0 of that argument. The new cases (Corollaries 1.2 and 1.4, and Corollary 1.5 for 0 &lt; c alpha &lt;= 0.1) are cases not found in the bounded prior-art search described in the paper; no priority is claimed. Wright&#x27;s case c = 0 is an independent proof route; van den Berg and Jaquette (2018) have priority.</p><p><strong>Scope.</strong> Not claimed: delays d &lt;= 22; feedbacks outside the certified band; the full conjectures; Lyapunov stability at kappa = pi/2. The proofs are computer-assisted, with Arb ball arithmetic (python-flint 0.9.0); semidefinite solvers only proposed matrices that are checked exactly.</p><p><strong>Assurance.</strong> Written with AI assistance and checked internally, including two rounds of adversarial review by a separate AI model (all reported gaps repaired) and an independent falsification with separately written code. Not peer reviewed; not formally verified. The verification bundle replays every computer-assisted step with six negative controls.</p><p><strong>Author and licences.</strong> Author: Anonymous. Text: CC0-1.0. Code and data: MIT. Cited works keep their own terms.</p>",
+ "creators": [
+  {
+   "name": "Anonymous"
+  }
+ ],
+ "access_right": "open",
+ "license": "cc-zero",
+ "version": "0.1.0-candidate",
+ "publication_date": "2026-12-23",
+ "keywords": [
+  "delay differential equations",
+  "Wright's conjecture",
+  "generalised Wright conjecture",
+  "global stability",
+  "food-limited equation",
+  "discrete population models",
+  "negative Schwarzian",
+  "integral quadratic constraints",
+  "computer-assisted proof",
+  "interval arithmetic"
+ ],
+ "notes": "Text CC0-1.0; code and data MIT (see LICENSES). External sources keep their own terms.",
+ "related_identifiers": [
+  {
+   "identifier": "https://github.com/ipitchford/generalised-wright-conjecture-band/tree/v0.1.0-candidate",
+   "relation": "isSupplementTo",
+   "scheme": "url"
+  },
+  {
+   "identifier": "https://evidencepress.org/releases/generalised-wright-conjecture-band/",
+   "relation": "isDocumentedBy",
+   "scheme": "url"
+  },
+  {
+   "identifier": "10.5281/zenodo.25544168",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1137/120904226",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1016/j.jde.2018.02.018",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1137/25m1737298",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1080/00036818808839826",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1016/0022-247x(90)90369-q",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1109/tc.2017.2690633",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.3934/dcds.2003.9.309",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1137/s0036141001399222",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1016/j.mbs.2005.03.016",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1515/crll.1955.194.66",
+   "relation": "references",
+   "scheme": "doi"
+  }
+ ],
+ "doi": "10.5281/zenodo.25554609"
+}
